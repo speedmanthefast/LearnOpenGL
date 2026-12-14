@@ -2,3 +2,4 @@ app
 *.md
 **/.claude
 opencode.json
+.vscode/
