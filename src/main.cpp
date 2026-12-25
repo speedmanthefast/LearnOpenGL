@@ -180,17 +180,14 @@ int main()
         shader.setInt("texture2", 1); // or with shader class
 
         // Transformations
-        glm::vec4 vec(1.0f, 0.0f, 0.0f, 1.0f);
-        glm::mat4 trans = glm::mat4(1.0f); // identity matrix
-        trans = glm::translate(trans, glm::vec3(0.5f, -0.5f, 0.0f)); // translation matrix
-        //trans = glm::rotate(trans, glm::radians(90.0f), glm::vec3(0.0, 0.0, 1.0));
-        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0, 0.0, 1.0));
-        //trans = glm::scale(trans, glm::vec3(0.5, 0.5, 0.5));
-        //vec = trans * vec; // apply
-        //std::cout << vec.x << vec.y << vec.z << std::endl;
+        glm::mat4 model = glm::rotate(glm::mat4(1.0f), glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+        glm::mat4 view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -3.0f));
+        glm::mat4 projection = glm::perspective(glm::radians(45.0f), manager.getAspectRatio(), 0.1f, 100.0f);
 
         // Pass transformation matrix to shader (args: uniform_location, num_matrices, transpose_t/f, matrix_data)
-        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "transform"), 1, GL_FALSE, glm::value_ptr(trans));
+        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "model"), 1, GL_FALSE, glm::value_ptr(model));
+        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "view"), 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
         // Render vertex data
         glBindVertexArray(VAO); // Bind VAO to use VBO and EBO data

@@ -19,6 +19,9 @@ class WindowManager {
         // Member function prototypes 
         bool init();
         bool isInitialized() const { return m_isInitialized; }
+        int getWidth() const { return m_width; }
+        int getHeight() const { return m_height; }
+        float getAspectRatio() const { return (float)m_width / (float)m_height; }
         int getMaxAttributes() const; // Get maximum number of vertex attributes supported by the hardware
 
         GLFWwindow* getWindow();
