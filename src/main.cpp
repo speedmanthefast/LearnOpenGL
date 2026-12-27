@@ -228,7 +228,7 @@ int main()
         shader.setInt("texture2", 1); // or with shader class
 
         // Transformations
-        glm::mat4 view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -3.0f));
+        glm::mat4 view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f));
         glm::mat4 projection = glm::perspective(glm::radians(45.0f), manager.getAspectRatio(), 0.1f, 100.0f);
 
         // Pass transformation matrix to shader (args: uniform_location, num_matrices, transpose_t/f, matrix_data)
@@ -246,7 +246,14 @@ int main()
             // Create a unique rotation offset
             float angle = 20.0f * i;
 
-            model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f) + glm::radians(angle), glm::vec3(0.5f, 1.0f, 0.0f));
+            if(i % 3 == 0)
+            {
+                model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f) + glm::radians(angle), glm::vec3(0.5f, 1.0f, 0.0f));
+            }
+            else
+            {
+                model = glm::rotate(model, glm::radians(angle), glm::vec3(0.5f, 1.0f, 0.0f));
+            }
             glUniformMatrix4fv(glGetUniformLocation(shader.ID, "model"), 1, GL_FALSE, glm::value_ptr(model));
 
             // Draw each cube
