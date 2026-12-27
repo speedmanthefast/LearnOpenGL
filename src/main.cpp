@@ -14,11 +14,56 @@
 #include "texture.h"
 
 float vertices[] = {
-    // positions        // colors           // texture coords
-    0.5f, 0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f, // top right
-    0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right
-    -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,   0.0f, 0.0f, // bottom left
-    -0.5f, 0.5f, 0.0f,  1.0f, 1.0f, 0.0f,   0.0f, 1.0f  // top left
+    // position             // texture coords
+    -0.5f, -0.5f, -0.5f,    0.0f, 0.0f,
+    0.5f, -0.5f, -0.5f,     1.0f, 0.0f,
+    0.5f, 0.5f, -0.5f,      1.0f, 1.0f,
+    0.5f, 0.5f, -0.5f,      1.0f, 1.0f,
+    -0.5f, 0.5f, -0.5f,     0.0f, 1.0f,
+    -0.5f, -0.5f, -0.5f,    0.0f, 0.0f,
+    -0.5f, -0.5f, 0.5f,     0.0f, 0.0f,
+    0.5f, -0.5f, 0.5f,      1.0f, 0.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 1.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 1.0f,
+    -0.5f, 0.5f, 0.5f,      0.0f, 1.0f,
+    -0.5f, -0.5f, 0.5f,     0.0f, 0.0f,
+    -0.5f, 0.5f, 0.5f,      1.0f, 0.0f,
+    -0.5f, 0.5f, -0.5f,     1.0f, 1.0f,
+    -0.5f, -0.5f, -0.5f,    0.0f, 1.0f,
+    -0.5f, -0.5f, -0.5f,    0.0f, 1.0f,
+    -0.5f, -0.5f, 0.5f,     0.0f, 0.0f,
+    -0.5f, 0.5f, 0.5f,      1.0f, 0.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 0.0f,
+    0.5f, 0.5f, -0.5f,      1.0f, 1.0f,
+    0.5f, -0.5f, -0.5f,     0.0f, 1.0f,
+    0.5f, -0.5f, -0.5f,     0.0f, 1.0f,
+    0.5f, -0.5f, 0.5f,      0.0f, 0.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 0.0f,
+    -0.5f, -0.5f, -0.5f,    0.0f, 1.0f,
+    0.5f, -0.5f, -0.5f,     1.0f, 1.0f,
+    0.5f, -0.5f, 0.5f,      1.0f, 0.0f,
+    0.5f, -0.5f, 0.5f,      1.0f, 0.0f,
+    -0.5f, -0.5f, 0.5f,     0.0f, 0.0f,
+    -0.5f, -0.5f, -0.5f,    0.0f, 1.0f,
+    -0.5f, 0.5f, -0.5f,     0.0f, 1.0f,
+    0.5f, 0.5f, -0.5f,      1.0f, 1.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 0.0f,
+    0.5f, 0.5f, 0.5f,       1.0f, 0.0f,
+    -0.5f, 0.5f, 0.5f,      0.0f, 0.0f,
+    -0.5f, 0.5f, -0.5f,     0.0f, 1.0f
+};
+
+glm::vec3 cubePositions[] = {
+    glm::vec3( 0.0f, 0.0f, 0.0f),
+    glm::vec3( 2.0f, 5.0f, -15.0f),
+    glm::vec3(-1.5f, -2.2f, -2.5f),
+    glm::vec3(-3.8f, -2.0f, -12.3f),
+    glm::vec3( 2.4f, -0.4f, -3.5f),
+    glm::vec3(-1.7f, 3.0f, -7.5f),
+    glm::vec3( 1.3f, -2.0f, -2.5f),
+    glm::vec3( 1.5f, 2.0f, -2.5f),
+    glm::vec3( 1.5f, 0.2f, -1.5f),
+    glm::vec3(-1.3f, 1.0f, -1.5f)
 };
 
 // Specify the order in which to connect vertices
@@ -62,7 +107,7 @@ int main()
 
     // Load texture data
     stbi_set_flip_vertically_on_load(true);
-    tex1.data = stbi_load("./assets/stone.png", &tex1.width, &tex1.height, &tex1.nrChannels, 0);
+    tex1.data = stbi_load("./assets/pixel_mountains.jpg", &tex1.width, &tex1.height, &tex1.nrChannels, 0);
 
     if (tex1.data)
     {
@@ -140,12 +185,12 @@ int main()
 
     // Tell OpenGL how to interpret vertex data. You are basically describing the layout of your vertex data (which is in the buffer)
     // The buffer it pulls data from on depends on which VBO is bound to GL_ARRAY_BUFFER
-    // In the vertex shader, data pulled from attribute zero will depend on what this function points to
+    // In the vertex shader, data pulled from attributes will depend on what this function points to
 
     // attribute, size of attribute, data type, normalize t/f, stride, offset
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0); // attribute pointer for position data
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float))); // attribute pointer for color data
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float))); // attribute pointer for texture coord data (2 components: s, t)
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0); // attribute pointer for position data
+    //glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float))); // attribute pointer for color data
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float))); // attribute pointer for texture coord data (2 components: s, t)
 
     // Enable attribute
     glEnableVertexAttribArray(0); 
@@ -163,14 +208,17 @@ int main()
     // Set clear color
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 
+    // Enable depth testing
+    glEnable(GL_DEPTH_TEST);
+
     // Render Loop
     while(!glfwWindowShouldClose(window))
     {
         // Handle input
         processInput(window);
 
-        // Clear buffer with the set clear color
-        glClear(GL_COLOR_BUFFER_BIT);
+        // Clear color and z-buffers
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // Activate shader program
         shader.use();
@@ -180,18 +228,31 @@ int main()
         shader.setInt("texture2", 1); // or with shader class
 
         // Transformations
-        glm::mat4 model = glm::rotate(glm::mat4(1.0f), glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f));
         glm::mat4 view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -3.0f));
         glm::mat4 projection = glm::perspective(glm::radians(45.0f), manager.getAspectRatio(), 0.1f, 100.0f);
 
         // Pass transformation matrix to shader (args: uniform_location, num_matrices, transpose_t/f, matrix_data)
-        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "model"), 1, GL_FALSE, glm::value_ptr(model));
         glUniformMatrix4fv(glGetUniformLocation(shader.ID, "view"), 1, GL_FALSE, glm::value_ptr(view));
         glUniformMatrix4fv(glGetUniformLocation(shader.ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
         // Render vertex data
         glBindVertexArray(VAO); // Bind VAO to use VBO and EBO data
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0); // mode, number of indicies, data type, offset
+
+        for(unsigned int i = 0; i < 10; i++)
+        {
+            // Create a model matrix for each unique position
+            glm::mat4 model = glm::translate(glm::mat4(1.0f), cubePositions[i]);
+
+            // Create a unique rotation offset
+            float angle = 20.0f * i;
+
+            model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f) + glm::radians(angle), glm::vec3(0.5f, 1.0f, 0.0f));
+            glUniformMatrix4fv(glGetUniformLocation(shader.ID, "model"), 1, GL_FALSE, glm::value_ptr(model));
+
+            // Draw each cube
+            glDrawArrays(GL_TRIANGLES, 0, 36);
+        }
+        //glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0); // mode, number of indicies, data type, offset
         glBindVertexArray(0);
 
         // Swap buffers and poll IO events
